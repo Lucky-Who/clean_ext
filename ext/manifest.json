@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "name": "Lucky Voice",
+  "version": "2.0.0",
+  "description": "ASL hand gesture interpreter synced with YouTube videos.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "browser_action": {
+    "default_title": "Lucky Voice",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": [
+        "modules/config.js",
+        "modules/storage.js",
+        "modules/styles.js",
+        "modules/drag-resize.js",
+        "modules/dom.js",
+        "modules/renderer.js",
+        "modules/transcript-cache.js",
+        "modules/footprint.js",
+        "modules/yt-sync.js",
+        "modules/controller.js",
+        "content.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    "lib/three.module.js",
+    "hand-model/*.js",
+    "hand-model/data/*.js"
+  ]
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Header -->
+      <div class="header">
+        <h1>Lucky Voice</h1>
+        <p id="tabInfo" class="tab-chip">
+          <span id="tabInfoDot" class="tab-dot"></span>
+          <span id="tabInfoText">Current tab</span>
+          <span
+            id="tabInfoSpinner"
+            class="tab-spinner"
+            aria-hidden="true"
+          ></span>
+        </p>
+      </div>
+
+      <!-- Error / Non-YT banner -->
+      <section id="notYtBanner" class="card banner-card banner-warn" style="display:none">
+        <span class="banner-icon">⚠️</span>
+        <span class="banner-text">Open a YouTube video to use Lucky Voice</span>
+      </section>
+
+      <!-- Backend status -->
+      <section id="backendBanner" class="card banner-card banner-err" style="display:none">
+        <span class="banner-icon">🔌</span>
+        <span class="banner-text" id="backendBannerText">Backend offline</span>
+      </section>
+
+      <!-- Main action button -->
+      <section class="card-action action-card" id="actionCard">
+        <button
+          id="toggleSwitch"
+          class="action-button"
+          type="button"
+          aria-label="Start overlay"
+        >
+          <span class="action-ring"></span>
+          <span class="action-icon" id="toggleIcon">Start</span>
+        </button>
+        <div class="action-hint" id="actionHint">
+          <span id="actionHintText">Tap to start</span>
+          <span
+            id="actionHintSpinner"
+            class="hint-spinner"
+            aria-hidden="true"
+          ></span>
+        </div>
+      </section>
+
+      <!-- Now signing info -->
+      <section class="card signing-card" id="signingCard" style="display:none">
+        <div class="signing-header">
+          <span class="signing-dot"></span>
+          <span class="signing-label">Now signing</span>
+        </div>
+        <div class="signing-gloss" id="signingGloss">—</div>
+        <div class="signing-text" id="signingText"></div>
+        <div class="signing-progress-wrap">
+          <div class="signing-progress" id="signingProgress"></div>
+        </div>
+        <div class="signing-meta">
+          <span id="signingSegCount">0 segments</span>
+          <span id="signingTime">0:00</span>
+        </div>
+      </section>
+
+      <!-- Opacity control -->
+      <section class="card opacity-control">
+        <div class="opacity-topline">
+          <div>
+            <div class="section-label">Opacity</div>
+            <div class="section-subtitle">
+              Set the opacity of the hand model
+            </div>
+          </div>
+          <div class="opacity-value" id="opacityVal">100%</div>
+        </div>
+
+        <div class="opacity-slider-wrap">
+          <div class="opacity-track-fill" id="opacityDisplay"></div>
+          <input
+            id="opacity"
+            type="range"
+            min="20"
+            max="100"
+            value="100"
+            class="opacity-slider"
+          />
+        </div>
+      </section>
+
+      <!-- Footprint section -->
+      <section class="card footprint-card" id="footprintCard" style="display:none">
+        <div class="section-label">Session Activity</div>
+        <div class="footprint-list" id="footprintList"></div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
