@@ -56,9 +56,6 @@
     isSigning = true;
     if (refs) {
       window.ASLDom.setSigning(refs, true);
-      window.ASLDom.showSubtitle(refs, segment.asl, segment.text);
-      window.ASLDom.showProgress(refs, true);
-      window.ASLDom.setStatusBadge(refs, "active");
     }
     currentSegment = segment;
     console.log("[LV] ▶ Playing:", segment.asl, "speed:", speed);
@@ -68,8 +65,6 @@
     isSigning = false;
     if (refs) {
       window.ASLDom.setSigning(refs, false);
-      window.ASLDom.hideSubtitle(refs);
-      window.ASLDom.showProgress(refs, false);
     }
     currentSegment = null;
   }
@@ -89,7 +84,6 @@
     ytSync.onVideoPause = (t) => {
       if (!state.enabled) return;
       if (renderer && renderer.engine) renderer.engine.stop();
-      if (refs) window.ASLDom.setStatusBadge(refs, "paused");
       const vid = ytSync.getVideoId();
       if (vid) window.ASLFootprint.record(vid, "pause", t);
       console.log("[LV] ⏸ Paused at", t);
@@ -103,7 +97,6 @@
           playSegmentTokens(currentSegment, ytSync._calcSpeed(currentSegment));
         }
       }
-      if (refs) window.ASLDom.setStatusBadge(refs, "active");
       const vid = ytSync.getVideoId();
       if (vid) window.ASLFootprint.record(vid, "resume", t);
       console.log("[LV] ▶ Resumed at", t);
@@ -118,12 +111,6 @@
     };
 
     ytSync.onTimeUpdate = (t, segIdx) => {
-      if (currentSegment && segIdx >= 0 && refs) {
-        const elapsed = t - currentSegment.start;
-        const duration = currentSegment.end - currentSegment.start;
-        const pct = duration > 0 ? (elapsed / duration) * 100 : 0;
-        window.ASLDom.setProgress(refs, pct);
-      }
     };
   }
 
@@ -147,14 +134,12 @@
       if (ytSync && transcriptData && transcriptData.segments) {
         ytSync.setSegments(transcriptData.segments);
         ytSync.start();
-        if (refs) window.ASLDom.setStatusBadge(refs, ytSync.isPaused() ? "paused" : "active");
         console.log("[LV] ✓ Sync started:", transcriptData.segments.length, "segs");
       }
     } else {
       if (ytSync) ytSync.stop();
       if (renderer) renderer.stop();
       stopSigning();
-      if (refs) window.ASLDom.setStatusBadge(refs, null);
     }
 
     if (persist) await window.ASLStorage.save(state);

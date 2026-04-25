@@ -24,10 +24,8 @@ def asl_convert(text):
         "had","of","for","in","on","at"
     }
 
-    # 🔥 tokenization (simple, stable)
     words = text.split()
 
-    # 🔥 POS tagging (with fallback safety)
     try:
         tagged = pos_tag(words)
     except Exception:
@@ -40,14 +38,12 @@ def asl_convert(text):
         if word in fillers:
             continue
 
-        # 🔥 verb → base form (tense removal)
         if tag.startswith("V"):
             base = lemmatizer.lemmatize(word, "v")
             cleaned.append(base)
         else:
             cleaned.append(word)
 
-    # 🔥 ASL time priority
     time_words = {"today","tomorrow","yesterday","now","next"}
 
     time = [w for w in cleaned if w in time_words]

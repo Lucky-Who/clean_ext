@@ -16,13 +16,9 @@
     BACKEND_URL: "http://127.0.0.1:8000/process",
     HEALTH_URL: "http://127.0.0.1:8000/health",
     DEFAULT_STATE,
-    /** Base duration per token in seconds (used for speed calc) */
     BASE_TOKEN_DUR: 0.6,
-    /** How often (ms) we poll the YT video time */
     SYNC_POLL_MS: 120,
-    /** Max speed multiplier for long sentences */
     MAX_SPEED: 3.0,
-    /** Min speed multiplier */
     MIN_SPEED: 0.4,
   };
 })();

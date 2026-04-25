@@ -404,7 +404,7 @@ export const SIGNS = (() => {
     ],
   };
 
-  // ─── Extended dictionary ───
+
 
   signs.LIKE = {
     hand: "right",

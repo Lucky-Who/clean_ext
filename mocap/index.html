@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand Motion Capture — Lucky Voice</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header id="header">
+    <div class="header-left">
+      <h1>Hand MoCap</h1>
+    </div>
+    <div class="header-right">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Initializing…</span>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="camera-panel">
+      <div class="camera-container" id="cameraContainer">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div class="camera-badge" id="cameraBadge">CAMERA OFF</div>
+        <div class="fps-counter" id="fpsCounter">0 FPS</div>
+        <div class="rec-indicator" id="recIndicator">
+          <span class="rec-dot"></span> REC
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="btnCamera" class="btn btn-secondary">
+          <span class="btn-icon">📷</span> Start Camera
+        </button>
+        <button id="btnRecord" class="btn btn-primary" disabled>
+          <span class="btn-icon">⏺</span> Start Recording
+        </button>
+        <button id="btnExport" class="btn btn-accent" disabled>
+          <span class="btn-icon">💾</span> Export Sign
+        </button>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <div class="card label-card">
+        <label for="signLabel">Sign Label</label>
+        <input type="text" id="signLabel" placeholder="e.g. HAPPY, EXCITED, WAVE…"
+               spellcheck="false" autocomplete="off" />
+        <p class="hint">Used as the key in signs.js (auto-uppercased, spaces → underscores)</p>
+      </div>
+
+      <div class="card pose-card">
+        <h3>Live Hand Pose</h3>
+        <div class="pose-grid" id="poseGrid">
+          <div class="pose-row">
+            <span class="pose-label">Closest Shape</span>
+            <span class="pose-value" id="closestShape">—</span>
+          </div>
+          <div class="pose-row">
+            <span class="pose-label">Match Score</span>
+            <span class="pose-value" id="matchScore">—</span>
+          </div>
+          <div class="pose-row">
+            <span class="pose-label">Detected Hands</span>
+            <span class="pose-value" id="handCount">0</span>
+          </div>
+          <div class="pose-row">
+            <span class="pose-label">Wrist Angles</span>
+            <span class="pose-value mono" id="wristAngles">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card rec-card">
+        <h3>Recording</h3>
+        <div class="rec-stats">
+          <div class="stat">
+            <span class="stat-num" id="frameCount">0</span>
+            <span class="stat-label">Frames</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="duration">0.0s</span>
+            <span class="stat-label">Duration</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="keyframeCount">0</span>
+            <span class="stat-label">Keyframes</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card export-card">
+        <div class="export-header">
+          <h3>Export Output</h3>
+          <button id="btnCopy" class="btn btn-sm" disabled>📋 Copy</button>
+        </div>
+        <pre id="exportOutput"><code></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>

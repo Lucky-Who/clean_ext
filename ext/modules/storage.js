@@ -10,7 +10,6 @@
         return { ...DEFAULT_STATE, ...(data[STORAGE_KEY] || {}) };
       }
     } catch (_) {
-      // fallback below
     }
 
     try {
@@ -32,13 +31,11 @@
         return;
       }
     } catch (_) {
-      // fallback below
     }
 
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (_) {
-      // ignore storage failures
     }
   }
 

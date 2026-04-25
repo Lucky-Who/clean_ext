@@ -38,7 +38,6 @@
   let backendOnline = false;
   let pollId = null;
 
-  // ─── Helpers ───
 
   async function activeTab() {
     const tabs = await runtime.tabs.query({ active: true, currentWindow: true });
@@ -71,7 +70,6 @@
     return url && (url.includes("youtube.com/watch") || url.includes("youtu.be/"));
   }
 
-  // ─── UI State ───
 
   function setTabInfo(text) {
     els.tabInfoText.textContent = text;
@@ -127,7 +125,6 @@
     setLoading(false);
   }
 
-  // ─── Backend ───
 
   async function checkBackend() {
     try {
@@ -161,7 +158,6 @@
     return data;
   }
 
-  // ─── Signing info ───
 
   function updateSigningCard(info) {
     if (!info || !info.hasTranscript || !currentState.enabled) {
@@ -188,7 +184,6 @@
     }
   }
 
-  // ─── Footprint ───
 
   function renderFootprint(footprint) {
     if (!footprint || !footprint.events || footprint.events.length === 0) {
@@ -209,18 +204,17 @@
     }).join("");
   }
 
-  // ─── Live polling ───
 
   async function pollInfo() {
     if (!isYouTube || !currentState.enabled) return;
     try {
       const info = await send("asl:getCurrentInfo");
       if (info?.ok) updateSigningCard(info);
-    } catch (_) { /* content script may not be ready */ }
+    } catch (_) { }
     try {
       const fpRes = await send("asl:getFootprint");
       if (fpRes?.ok && fpRes.footprint) renderFootprint(fpRes.footprint);
-    } catch (_) { /* ignore */ }
+    } catch (_) { }
   }
 
   function startPoll() {
@@ -232,7 +226,6 @@
     if (pollId) { clearInterval(pollId); pollId = null; }
   }
 
-  // ─── Pipeline ───
 
   async function patchState(patch) {
     try {
@@ -249,16 +242,13 @@
     const tab = await activeTab();
     if (!tab?.url) throw new Error("No active tab URL");
 
-    // Step 1: Fetch transcript from backend (done in popup)
     setLoading(true, "Fetching transcript");
     const backendData = await fetchFromBackend(tab.url);
 
-    // Step 2: Send transcript data to content script
     setLoading(true, "Loading hand model");
     const loadRes = await send("asl:loadTranscript", { data: backendData });
     if (!loadRes?.ok) throw new Error(loadRes?.error || "Failed to send transcript to page");
 
-    // Step 3: Tell content script to start the overlay + sync
     setLoading(true, "Starting overlay");
     const startRes = await send("asl:startPipeline");
     if (!startRes?.ok) throw new Error(startRes?.error || "Failed to start overlay");
@@ -280,7 +270,6 @@
     els.signingCard.style.display = "none";
   }
 
-  // ─── Events ───
 
   function bind() {
     els.toggleSwitch.addEventListener("click", async (event) => {
@@ -310,7 +299,6 @@
     });
   }
 
-  // ─── Init ───
 
   async function init() {
     bind();

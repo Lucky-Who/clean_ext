@@ -14,7 +14,6 @@
 
     console.log("[LuckyVoice] Loading Three.js...");
 
-    // Try loading from extension bundle
     try {
       const url = getThreeUrl();
       console.log("[LuckyVoice] Three.js URL:", url);
@@ -26,7 +25,6 @@
       console.warn("[LuckyVoice] Extension Three.js failed:", err.message);
     }
 
-    // Fallback: CDN
     try {
       const threeMod =
         await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");

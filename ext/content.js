@@ -1,5 +1,4 @@
 (() => {
-  // Only initialize on YouTube pages
   const host = window.location.hostname || "";
   if (!host.includes("youtube.com") && !host.includes("youtu.be")) {
     return;
@@ -17,14 +16,11 @@
     return true;
   }
 
-  // Try immediately
   if (tryInit()) return;
 
-  // Retry after DOM is ready
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       if (!tryInit()) {
-        // Retry with increasing delays
         setTimeout(() => {
           if (!tryInit()) {
             setTimeout(() => {
@@ -37,7 +33,6 @@
       }
     });
   } else {
-    // DOM already loaded, retry with increasing delays
     setTimeout(() => {
       if (!tryInit()) {
         setTimeout(() => {
